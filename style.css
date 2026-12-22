@@ -1618,3 +1618,267 @@ html {
     }
 
 }
+
+/* ================= Open to Work Badge ================= */
+
+.open-to-work {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    background-color: rgba(34, 197, 94, 0.1);
+    border: 1px solid #22c55e;
+    border-radius: 30px;
+    color: #4ade80;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+
+/* Green Status Dot */
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    animation: statusPulse 1.8s infinite;
+}
+
+
+/* Pulse Animation */
+
+@keyframes statusPulse {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot {
+        animation: none;
+    }
+}
+
+/* ================= Hero Social Icons ================= */
+
+.hero-socials {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.hero-socials a {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #a78bfa;
+    border-radius: 50%;
+    color: #a78bfa;
+    background-color: transparent;
+    font-size: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+.hero-socials a:hover {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+    color: #ffffff;
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .hero-socials {
+        justify-content: center;
+    }
+}
+
+/* ================= About Me Improvements ================= */
+
+.about-content h3 {
+    color: #a78bfa;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.about-content > p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+
+/* About Highlights */
+
+.about-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.highlight-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px 10px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.highlight-card h3 {
+    color: #a78bfa;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.highlight-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* Hover Effect */
+
+.highlight-card:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+    box-shadow: 0 5px 20px rgba(167, 139, 250, 0.2);
+}
+
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    .about-highlights {
+        gap: 10px;
+    }
+
+    .highlight-card {
+        padding: 15px 5px;
+    }
+
+    .highlight-card h3 {
+        font-size: 24px;
+    }
+
+    .highlight-card p {
+        font-size: 11px;
+    }
+
+}
+
+/* ================= Project Card Improvements ================= */
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: #a78bfa;
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.2);
+}
+
+
+/* Project Image Animation */
+
+.project-card img {
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.04);
+}
+
+
+/* Project Features */
+
+.project-features {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #334155;
+}
+
+.project-features h4 {
+    color: #a78bfa;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.project-features ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.project-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.project-features li::before {
+    content: "\f058";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: #4ade80;
+    flex-shrink: 0;
+}
+
+
+/* Project Buttons */
+
+.project-buttons {
+    margin-top: auto;
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card img {
+        transition: none;
+    }
+
+    .project-card:hover,
+    .project-card:hover img {
+        transform: none;
+    }
+}

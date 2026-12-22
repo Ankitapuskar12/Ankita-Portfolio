@@ -1,46 +1,73 @@
 
+
 // ================= Contact Form =================
 
 const contactForm = document.getElementById("contactForm");
 
 const formStatus = document.getElementById("formStatus");
 
-contactForm.addEventListener("submit", function (event) {
+contactForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
+    const formData = new FormData(contactForm);
 
-    const email = document.getElementById("email").value.trim();
+    const sendButton = contactForm.querySelector(".send-btn");
 
-    const subject = document.getElementById("subject").value.trim();
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending...";
 
-    const message = document.getElementById("message").value.trim();
+    formStatus.textContent = "Sending your message...";
+    formStatus.style.color = "#a78bfa";
 
-    if (!name || !email || !subject || !message) {
+    try {
 
-        formStatus.textContent = "Please fill in all fields.";
+        const response = await fetch(contactForm.action, {
 
-        return;
+            method: "POST",
+
+            body: formData,
+
+            headers: {
+                "Accept": "application/json"
+            }
+
+        });
+
+        if (response.ok) {
+
+            formStatus.textContent =
+                "Thank you! Your message has been sent successfully.";
+
+            formStatus.style.color = "#4ade80";
+
+            contactForm.reset();
+
+        } else {
+
+            formStatus.textContent =
+                "Unable to send your message. Please try again.";
+
+            formStatus.style.color = "#ef4444";
+
+        }
+
+    } catch (error) {
+
+        formStatus.textContent =
+            "Network error. Please check your internet connection.";
+
+        formStatus.style.color = "#ef4444";
+
+    } finally {
+
+        sendButton.disabled = false;
+        sendButton.textContent = "Send Message";
 
     }
 
-    const emailBody =
-        `Name: ${name}\n` +
-        `Email: ${email}\n\n` +
-        `Message:\n${message}`;
-
-    const mailtoLink =
-        "mailto:ankitasinha9080@gmail.com" +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(emailBody);
-
-    formStatus.textContent =
-        "Please complete sending your message in your email app.";
-
-    window.location.href = mailtoLink;
-
 });
+
 
 
 // ================= Dynamic Footer Year =================
